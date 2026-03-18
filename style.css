@@ -1,0 +1,2958 @@
+/* ============================================================ GLOBAL ============================================================ */
+* {
+	box-sizing: border-box;
+}
+:root {
+	--bg: #0B0C10;
+	--card-bg: rgba(255, 255, 255, 0.06);
+	--text-main: #FFFFFF;
+	--text-soft: #E6E6E6;
+	--text-muted: #9FA6B2;
+	--accent: #1F6FEB;
+	--accent-hover: #3A8CFF;
+	--bg: #0B0C10;
+	--card-bg: rgba(255, 255, 255, 0.06);
+	--text-main: #FFFFFF;
+	--text-soft: #E6E6E6;
+	--text-muted: #9FA6B2;
+	--accent: #1F6FEB;
+	--accent-hover: #3A8CFF;
+	--accent-secondary: #23F6A2;
+	/* NEW – teal/mint for structure */
+}
+body {
+	background: #05070a !important;
+	color: white;
+}
+/* ===================== PREMIUM HERO ===================== */
+.hero-section-premium {
+	padding: 160px 0 140px;
+	background: radial-gradient(circle at center, #0e1420 0%, #05070a 100%);
+	position: relative;
+	overflow: hidden;
+}
+/* Upward motion lines */
+.hero-section-premium::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: 140%;
+	height: 140%;
+	transform: translateX(-50%);
+	background: repeating-linear-gradient( 0deg, rgba(0,255,200,0.04) 0px, rgba(0,255,200,0.04) 1px, transparent 1px, transparent 12px );
+	opacity: .25;
+	pointer-events: none;
+}
+.hero-container {
+	width: 85%;
+	max-width: 1200px;
+	margin: auto;
+	text-align: center;
+}
+/* Text */
+.hero-headline {
+	font-size: 46px;
+	color: white;
+	font-weight: 700;
+	line-height: 1.2;
+}
+.hl-accent {
+	color: #00e6c3;
+	text-shadow: 0 0 12px rgba(0,255,200,0.3);
+}
+.hero-powerline {
+	font-size: 20px;
+	margin-top: 16px;
+	color: #9cb5dd;
+}
+.hero-description {
+	margin-top: 20px;
+	font-size: 18px;
+	color: #cfd6e3;
+	max-width: 720px;
+	margin-left: auto;
+	margin-right: auto;
+}
+/* Glass cards */
+.hero-card-grid {
+	display: flex;
+	justify-content: center;
+	gap: 28px;
+	margin-top: 60px;
+	flex-wrap: wrap;
+}
+.hero-card {
+	width: 380px;
+	padding: 28px;
+	border-radius: 20px;
+	backdrop-filter: blur(18px);
+	background: rgba(255,255,255,0.08);
+	border: 1px solid rgba(255,255,255,0.12);
+	box-shadow: 0 0 32px rgba(0,0,0,0.3);
+	text-align: left;
+	color: white;
+	position: relative;
+	overflow: hidden;
+	animation: slideUp .9s ease forwards;
+	opacity: 0;
+}
+.hero-card::after {
+	content: "";
+	position: absolute;
+	top: -60%;
+	left: -20%;
+	width: 140%;
+	height: 200%;
+	background: radial-gradient(circle at top, rgba(255,255,255,0.12), transparent 70%);
+	pointer-events: none;
+}
+/* Card color themes */
+.teal-card {
+	border-color: rgba(0,255,200,0.3);
+	box-shadow: 0 0 30px rgba(0,255,200,0.2);
+}
+.purple-card {
+	border-color: rgba(170,110,255,0.3);
+	box-shadow: 0 0 30px rgba(170,110,255,0.2);
+}
+/* CTA Buttons */
+.btn-primary-premium {
+	display: inline-block;
+	padding: 14px 32px;
+	background: linear-gradient(90deg, #00e6c3, #00a8ff);
+	color: #000;
+	border-radius: 40px;
+	font-weight: 600;
+	margin-right: 16px;
+	box-shadow: 0 0 20px rgba(0,255,200,0.5);
+	transition: .3s;
+}
+.btn-primary-premium:hover {
+	transform: translateY(-4px);
+}
+.btn-ghost-premium {
+	padding: 14px 32px;
+	border-radius: 40px;
+	border: 1px solid rgba(255,255,255,0.4);
+	color: white;
+	text-decoration: none;
+}
+.btn-ghost-premium:hover {
+	background: rgba(255,255,255,0.08);
+}
+/* Animations */
+.fade-in {
+	animation: fadeIn .9s ease forwards;
+	opacity: 0;
+}
+.fade-soft {
+	animation: fadeInSoft 1.2s ease forwards;
+	opacity: 0;
+}
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes fadeInSoft {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@keyframes slideUp {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+/* ============================================================ RESPONSIVE – HERO ============================================================ */
+@media (max-width: 1000px) {
+	.hero-container {
+		grid-template-columns: 1fr;
+		gap: 40px;
+	}
+	#hero {
+		padding: 72px 18px 80px;
+	}
+	.hero-headline {
+		font-size: 32px;
+	}
+}
+@media (max-width: 600px) {
+	.hero-actions {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.btn {
+		width: 100%;
+		justify-content: center;
+	}
+}
+/* ============================================================ ACHIEVEMENTS SECTION (FULL WIDTH) ============================================================ */
+#achievements {
+	padding: 80px 0;
+	width: 100%;
+}
+.achievement-wrapper {
+	width: 100%;
+	max-width: 1300px;
+	margin: 0 auto;
+	padding: 0 40px;
+}
+.ach-section-title {
+	font-size: 26px;
+	font-family: 'Montserrat', sans-serif;
+	font-weight: 700;
+	color: #ffffff;
+	text-align: center;
+	margin-bottom: 45px;
+}
+/* ============================================================ ACHIEVEMENT GRID – UNIFORM PILL LAYOUT ============================================================ */
+.achievement-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 24px;
+}
+/* Pill design (full width grid) */
+.ach-item {
+	background: rgba(31, 110, 235, 0.10);
+	border: 1px solid rgba(31, 110, 235, 0.25);
+	border-radius: 12px;
+	padding: 16px 18px;
+	font-size: 15px;
+	line-height: 1.45;
+	color: var(--text-soft);
+	backdrop-filter: blur(2px);
+	/* Force all pills to same height */
+	min-height: 85px;
+	display: flex;
+	align-items: center;
+	text-align: left;
+	transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.ach-item:hover {
+	background: rgba(31, 110, 235, 0.18);
+	border-color: var(--accent);
+	transform: translateY(-3px);
+	color: #ffffff;
+}
+/* Responsive pill grid */
+@media (max-width: 1100px) {
+	.achievement-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+@media (max-width: 650px) {
+	.achievement-grid {
+		grid-template-columns: 1fr;
+	}
+}
+/* ============================================================ PAGE 1 – WHY I’M REACHING OUT ============================================================ */
+.page1-section {
+	padding: 80px 20px 90px;
+}
+.page1-container {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: grid;
+	grid-template-columns: 1.3fr 1fr;
+	gap: 60px;
+	align-items: flex-start;
+}
+/* LEFT SIDE – NARRATIVE PANEL */
+.page1-left {
+	position: relative;
+	background: rgba(255, 255, 255, 0.015);
+	padding: 24px 30px 26px;
+	border-radius: 12px;
+	border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.page1-eyebrow {
+	font-size: 12px;
+	letter-spacing: 1.8px;
+	text-transform: uppercase;
+	color: var(--accent-secondary);
+	margin-bottom: 6px;
+}
+.page1-title {
+	font-family: 'Montserrat', sans-serif;
+	font-size: 26px;
+	font-weight: 700;
+	color: #ffffff;
+	margin-bottom: 18px;
+}
+/* Narrative block with teal accent line */
+.page1-narrative {
+	position: relative;
+	padding-left: 20px;
+	border-left: 3px solid var(--accent-secondary);
+	color: var(--text-soft);
+	font-size: 16px;
+	line-height: 1.7;
+}
+.page1-narrative p {
+	margin: 0 0 14px;
+}
+.page1-narrative strong {
+	color: #ffffff;
+}
+/* Subhead + list */
+.page1-subhead {
+	color: var(--accent-secondary);
+	font-weight: 600;
+	font-size: 15px;
+	margin-top: 4px;
+	margin-bottom: 6px;
+}
+.page1-list {
+	margin: 4px 0 16px;
+	padding-left: 18px;
+	color: var(--text-soft);
+}
+.page1-list li {
+	margin-bottom: 4px;
+}
+/* RIGHT SIDE – MINI BLUEPRINT CARD */
+.page1-right {
+	display: flex;
+	align-items: stretch;
+}
+.page1-card {
+	width: 100%;
+	padding: 22px 24px 24px;
+	border-radius: 14px;
+	border: 1px solid rgba(255, 255, 255, 0.10);
+}
+.page1-card h3 {
+	font-size: 18px;
+	font-weight: 600;
+	margin-bottom: 8px;
+}
+.page1-card-intro {
+	margin: 0 0 16px;
+	font-size: 14px;
+	color: var(--text-soft);
+}
+/* Simple diagram – color-coded */
+.page1-diagram {
+	border-radius: 12px;
+	border: 1px dashed rgba(255, 255, 255, 0.18);
+	padding: 14px 14px 12px;
+}
+.node-center {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 6px 16px;
+	border-radius: 999px;
+	background: rgba(31, 110, 235, 0.25);
+	border: 1px solid var(--accent);
+	font-size: 13px;
+	margin: 0 auto 10px;
+}
+.node-row {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+.node {
+	flex: 1;
+	text-align: center;
+	padding: 6px 8px;
+	border-radius: 999px;
+	border: 1px solid rgba(35, 246, 162, 0.4);
+	/* teal border */
+	background: rgba(35, 246, 162, 0.08);
+	/* teal tone */
+	font-size: 12px;
+	color: var(--text-soft);
+}
+.page1-diagram-caption {
+	font-size: 12px;
+	color: rgba(35, 246, 162, 0.55);
+	line-height: 1.5;
+	margin: 0;
+}
+/* ============================================================ PAGE 1 — FIXED DIAGRAM (Hub + Loop) ============================================================ */
+.hub-diagram {
+	border: 1px dashed rgba(255, 255, 255, 0.18);
+	padding: 16px;
+	border-radius: 12px;
+	text-align: center;
+}
+.hub-row {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin-bottom: 12px;
+}
+.hub-row.middle {
+	gap: 20px;
+}
+.hub-node, .hub-node-center {
+	padding: 6px 16px;
+	border-radius: 999px;
+	font-size: 13px;
+	white-space: nowrap;
+}
+.hub-node.teal {
+	background: rgba(35, 246, 162, 0.08);
+	border: 1px solid rgba(35, 246, 162, 0.45);
+	color: var(--text-soft);
+}
+.hub-node-center.blue {
+	background: rgba(31, 110, 235, 0.25);
+	border: 1px solid var(--accent);
+	color: #ffffff;
+	font-weight: 600;
+}
+/* Behaviour loop arrow */
+.hub-loop {
+	margin-top: 10px;
+	font-size: 12px;
+	color: rgba(35, 246, 162, 0.55);
+	position: relative;
+}
+.hub-loop::before {
+	content: "";
+	width: 80px;
+	height: 40px;
+	border-bottom: 2px solid rgba(35, 246, 162, 0.4);
+	border-left: 2px solid rgba(35, 246, 162, 0.4);
+	border-radius: 0 0 0 40px;
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	top: -4px;
+}
+/* Responsive – Page 1 */
+@media (max-width: 1000px) {
+	.page1-container {
+		grid-template-columns: 1fr;
+		gap: 32px;
+	}
+	.page1-right {
+		max-width: 520px;
+	}
+}
+@media (max-width: 600px) {
+	.page1-section {
+		padding: 64px 18px 72px;
+	}
+	.page1-title {
+		font-size: 22px;
+	}
+	.page1-left {
+		padding: 20px 18px 22px;
+	}
+}
+/* ============================================================ PAGE 2 – CORE PROBLEM: FRAGMENTATION ============================================================ */
+.page2-section {
+	padding: 80px 20px 90px;
+}
+.page2-container {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: grid;
+	grid-template-columns: 1.3fr 1fr;
+	gap: 60px;
+	align-items: flex-start;
+}
+/* LEFT PANEL */
+.page2-left {
+	background: rgba(255, 255, 255, 0.015);
+	padding: 24px 30px;
+	border-radius: 12px;
+	border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.page2-eyebrow {
+	font-size: 12px;
+	letter-spacing: 1.8px;
+	text-transform: uppercase;
+	color: var(--accent-secondary);
+}
+.page2-title {
+	font-family: 'Montserrat', sans-serif;
+	font-size: 26px;
+	font-weight: 700;
+	margin: 12px 0 20px;
+}
+.page2-narrative {
+	padding-left: 20px;
+	border-left: 3px solid var(--accent-secondary);
+	color: var(--text-soft);
+	font-size: 16px;
+	line-height: 1.7;
+}
+.page2-narrative p {
+	margin: 0 0 14px;
+}
+.page2-narrative strong {
+	color: #ffffff;
+}
+.page2-list {
+	padding-left: 18px;
+	margin: 4px 0 16px;
+}
+.page2-list li {
+	margin-bottom: 6px;
+}
+.page2-subhead {
+	color: var(--accent-secondary);
+	font-weight: 600;
+	margin-top: 12px;
+}
+/* RIGHT PANEL */
+.page2-right {
+	display: flex;
+	align-items: stretch;
+}
+.page2-card {
+	width: 100%;
+	padding: 22px 24px;
+	border-radius: 14px;
+	border: 1px solid rgba(255, 255, 255, 0.10);
+}
+.page2-card h3 {
+	margin: 0 0 10px;
+	font-size: 18px;
+}
+.page2-card-intro {
+	margin: 0 0 18px;
+	font-size: 14px;
+	color: var(--text-soft);
+}
+/* DIAGRAM */
+.page2-diagram {
+	border: 1px dashed rgba(255, 255, 255, 0.18);
+	border-radius: 12px;
+	padding: 16px;
+	text-align: center;
+}
+/* ============================================================ PAGE 2 — FIXED DIAGRAM (Fragmented → Unified) ============================================================ */
+/* Fragmented pills */
+.p2-node.teal {
+	background: rgba(35, 246, 162, 0.08);
+	border: 1px solid rgba(35, 246, 162, 0.45);
+	padding: 6px 14px;
+	border-radius: 999px;
+	font-size: 12px;
+}
+.diagram-fragmented {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	margin-bottom: 12px;
+}
+/* Unification label */
+.diagram-label {
+	font-size: 13px;
+	margin-bottom: 10px;
+	color: var(--accent-secondary);
+	text-align: center;
+}
+/* Unified hub */
+.unified-hub {
+	border: 1px dashed rgba(255, 255, 255, 0.18);
+	padding: 16px;
+	border-radius: 12px;
+}
+/* Reuse hub styles from Page 1 */
+.small-loop {
+	margin-top: 6px;
+	font-size: 11px;
+	color: rgba(35, 246, 162, 0.55);
+}
+.small-loop::before {
+	width: 60px;
+	height: 30px;
+}
+.diagram-label {
+	font-size: 13px;
+	margin-bottom: 10px;
+	color: var(--accent-secondary);
+}
+.diagram-fragmented, .diagram-unified {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+.diagram-arrow {
+	font-size: 22px;
+	margin: 12px 0;
+	color: var(--accent);
+}
+/* Nodes – Fragmented */
+.p2-node {
+	padding: 6px 14px;
+	border-radius: 999px;
+	background: rgba(35, 246, 162, 0.08);
+	border: 1px solid rgba(35, 246, 162, 0.4);
+	font-size: 13px;
+	color: var(--text-soft);
+}
+/* Unified Diagram */
+.p2-node-center {
+	padding: 8px 20px;
+	border-radius: 999px;
+	background: rgba(31, 110, 235, 0.25);
+	border: 1px solid var(--accent);
+	font-size: 14px;
+	margin-bottom: 12px;
+}
+.p2-node-row {
+	display: flex;
+	gap: 10px;
+	justify-content: center;
+}
+@media (max-width: 1000px) {
+	.page2-container {
+		grid-template-columns: 1fr;
+		gap: 32px;
+	}
+}
+@media (max-width: 600px) {
+	.page2-section {
+		padding: 64px 18px 72px;
+	}
+	.page2-title {
+		font-size: 22px;
+	}
+}
+/* ===================== PAGE 3 DIAGRAM ===================== */
+.diagram-box {
+	position: relative;
+	width: 100%;
+	min-height: 280px;
+	border: 1px dashed rgba(255,255,255,0.14);
+	border-radius: 14px;
+	padding: 40px 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.diagram-layout {
+	position: relative;
+	width: 100%;
+	max-width: 700px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+/* Pill Base */
+.pill {
+	padding: 10px 22px;
+	border-radius: 22px;
+	background: rgba(31,110,235,0.12);
+	border: 1px solid rgba(31,110,235,0.25);
+	color: var(--text-soft);
+	font-size: 14px;
+	font-weight: 500;
+	position: absolute;
+	white-space: nowrap;
+}
+/* Positioning */
+.pill.centre {
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+.pill.clinics {
+	top: calc(50% - 120px);
+	left: 50%;
+	transform: translateX(-50%);
+}
+.pill.behaviour {
+	top: calc(50% + 100px);
+	left: 50%;
+	transform: translateX(-50%);
+}
+.pill.products {
+	left: calc(50% - 240px);
+	top: 50%;
+	transform: translateY(-50%);
+}
+.pill.telehealth {
+	left: calc(50% + 240px);
+	top: 50%;
+	transform: translateY(-50%);
+}
+/* Arrows */
+.diagram-arrows {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+.arrow {
+	position: absolute;
+	font-size: 20px;
+	color: var(--accent);
+	opacity: 0.85;
+	font-weight: 600;
+}
+.arrow-up {
+	left: 50%;
+	top: calc(50% - 70px);
+	transform: translateX(-50%);
+}
+.arrow-down {
+	left: 50%;
+	top: calc(50% + 60px);
+	transform: translateX(-50%);
+}
+.arrow-left {
+	left: calc(50% - 155px);
+	top: 50%;
+	transform: translateY(-50%);
+}
+.arrow-right {
+	left: calc(50% + 155px);
+	top: 50%;
+	transform: translateY(-50%);
+}
+.diagram-caption {
+	text-align: center;
+	margin-top: 16px;
+	color: var(--text-muted);
+	font-size: 14px;
+}
+/* ==================== PAGE 4 — HUB & SPOKE EXPANSION ==================== */
+.expansion-hub {
+	padding: 40px;
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	margin-top: 30px;
+	text-align: center;
+}
+/* ROWS */
+.hub-row {
+	display: flex;
+	justify-content: center;
+	gap: 28px;
+	margin-bottom: 26px;
+}
+.hub-centre {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 28px;
+	margin: 30px 0;
+}
+/* SPOKE LINES */
+.hub-spoke-line {
+	width: 80px;
+	height: 1.5px;
+	background: rgba(31, 110, 235, 0.35);
+}
+/* CORE (Tier 1) */
+.hub-core {
+	padding: 14px 26px;
+	border-radius: 40px;
+	background: #1F6FEB;
+	border: 1px solid #3A8CFF;
+	color: #ffffff;
+	font-weight: 600;
+	font-size: 16px;
+	box-shadow: 0 0 10px rgba(31, 110, 235, 0.45);
+}
+/* MARKET PILLS (Tier 2) */
+.market-pill {
+	padding: 10px 20px;
+	border-radius: 30px;
+	background: rgba(0, 193, 167, 0.12);
+	border: 1px solid rgba(0, 193, 167, 0.35);
+	color: #A7FFF6;
+	font-size: 14px;
+	width: 150px;
+	text-align: center;
+	transition: 0.25s ease;
+}
+.market-pill:hover {
+	background: rgba(0, 193, 167, 0.22);
+	border-color: rgba(0, 255, 220, 0.5);
+	transform: translateY(-3px);
+}
+/* RESPONSIVE ADJUSTMENTS */
+@media (max-width: 900px) {
+	.hub-row {
+		flex-wrap: wrap;
+	}
+}
+/* ===================== PAGE 5 – SECOND HERO ===================== */
+.gtm-hero-section {
+	padding: 140px 20px 160px;
+	background: radial-gradient(circle at center, #0a0f2d 0%, #03040a 70%);
+	text-align: center;
+	position: relative;
+}
+.gtm-hero-inner {
+	max-width: 900px;
+	margin: 0 auto;
+	position: relative;
+}
+/* Title */
+.gtm-hero-title {
+	font-size: 46px;
+	font-weight: 700;
+	font-family: "Montserrat";
+	color: #1f6feb;
+	text-shadow: 0 0 20px rgba(31, 110, 235, 0.45);
+	margin-bottom: 12px;
+}
+/* Subtitle */
+.gtm-hero-subtitle {
+	font-size: 18px;
+	color: #9ab6f8;
+	margin-bottom: 40px;
+	letter-spacing: 0.5px;
+}
+/* Glowing CTA Button */
+.gtm-cta-btn {
+	display: inline-block;
+	padding: 16px 34px;
+	margin-bottom: 60px;
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.7px;
+	text-transform: uppercase;
+	border-radius: 10px;
+	background: linear-gradient(90deg, #1f6feb, #3d8bfd);
+	color: white;
+	border: none;
+	cursor: pointer;
+	box-shadow: 0 0 25px rgba(31,110,235,0.7);
+	transition: all 0.25s ease;
+}
+.gtm-cta-btn:hover {
+	box-shadow: 0 0 40px rgba(61,139,253,1);
+	transform: translateY(-3px);
+}
+/* Flow Diagram */
+.gtm-flow {
+	display: flex;
+	justify-content: center;
+	gap: 22px;
+	align-items: center;
+}
+.gtm-node {
+	padding: 14px 28px;
+	border-radius: 12px;
+	border: 1px solid rgba(31, 110, 235, 0.35);
+	background: rgba(255, 255, 255, 0.04);
+	color: white;
+	font-size: 14px;
+	backdrop-filter: blur(8px);
+	box-shadow: 0 0 12px rgba(31, 110, 235, 0.15);
+}
+.gtm-arrow {
+	font-size: 22px;
+	color: #3d8bfd;
+	opacity: 0.9;
+}
+/* ===================== MODAL ===================== */
+.modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(0,0,0,0.7);
+	display: none;
+	justify-content: center;
+	align-items: center;
+	backdrop-filter: blur(4px);
+}
+.modal-overlay.active {
+	display: flex;
+}
+.modal-content {
+	width: 600px;
+	padding: 40px;
+	background: #0d1117;
+	border-radius: 16px;
+	border: 1px solid rgba(255,255,255,0.12);
+	color: white;
+	position: relative;
+}
+.close-modal {
+	position: absolute;
+	right: 20px;
+	top: 16px;
+	background: none;
+	border: none;
+	color: white;
+	font-size: 22px;
+	cursor: pointer;
+}
+/* ===================== PREMIUM GTM MODAL ===================== */
+.gtm-modal {
+	animation: modalFade 0.35s ease-out;
+	max-height: 90vh;
+	overflow-y: auto;
+}
+/* Fade-in animation */
+@keyframes modalFade {
+	from {
+		opacity: 0;
+		transform: translateY(20px) scale(0.97);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+/* Modal titles */
+.gtm-modal-title {
+	font-size: 28px;
+	font-family: "Montserrat";
+	font-weight: 700;
+	color: #1f6feb;
+	margin-bottom: 8px;
+}
+.gtm-modal-subtitle {
+	font-size: 15px;
+	color: #9ab6f8;
+	margin-bottom: 30px;
+}
+/* Divider */
+.gtm-divider {
+	height: 1px;
+	background: rgba(255,255,255,0.08);
+	margin: 28px 0;
+}
+/* Section titles */
+.gtm-section-title {
+	font-size: 18px;
+	font-weight: 600;
+	margin-bottom: 6px;
+	color: #e2e8f8;
+}
+.gtm-section-text {
+	font-size: 14px;
+	color: #bdc7e5;
+	margin-bottom: 20px;
+	line-height: 1.55;
+}
+/* Flow diagram */
+.gtm-flow-diagram {
+	display: flex;
+	justify-content: center;
+	gap: 12px;
+	margin: 20px 0 12px;
+}
+.gtm-flow-node {
+	background: rgba(31,110,235,0.12);
+	border: 1px solid rgba(31,110,235,0.3);
+	padding: 10px 20px;
+	border-radius: 10px;
+	font-size: 13px;
+}
+.gtm-flow-arrow {
+	font-size: 20px;
+	color: #3d8bfd;
+}
+/* 2-column GTM grid */
+.gtm-grid-2col {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px 18px;
+}
+.gtm-item {
+	background: rgba(255,255,255,0.05);
+	padding: 12px 14px;
+	font-size: 14px;
+	border-radius: 8px;
+	border: 1px solid rgba(255,255,255,0.1);
+}
+/* Unlock benefits */
+.gtm-unlock-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 12px;
+}
+.gtm-unlock-item {
+	background: rgba(31,110,235,0.10);
+	border: 1px solid rgba(31,110,235,0.25);
+	padding: 10px;
+	border-radius: 8px;
+	text-align: center;
+	font-size: 13px;
+}
+/* ===================== PAGE 6 – OFFLINE GTM (PREMIUM VERSION B) ===================== */
+.offline-hero-section {
+	padding: 150px 20px 170px;
+	background: radial-gradient(circle at center, #001A18 0%, #000A09 70%);
+	text-align: center;
+	position: relative;
+}
+.offline-hero-inner {
+	max-width: 900px;
+	margin: 0 auto;
+}
+/* TITLE */
+.offline-hero-title {
+	font-size: 48px;
+	font-weight: 700;
+	font-family: "Montserrat";
+	color: #14F7C8;
+	text-shadow: 0 0 22px rgba(20,247,200,0.45);
+	margin-bottom: 14px;
+}
+/* SUBTITLE */
+.offline-hero-subtitle {
+	font-size: 18px;
+	color: #7EE9D5;
+	opacity: 0.85;
+	margin-bottom: 50px;
+}
+/* CTA BUTTON (TEAL GLOW) */
+.offline-cta-btn {
+	display: inline-block;
+	padding: 16px 38px;
+	font-size: 14px;
+	font-weight: 600;
+	text-transform: uppercase;
+	border-radius: 10px;
+	background: linear-gradient(90deg, #14F7C8, #2EFAD7);
+	color: black;
+	cursor: pointer;
+	box-shadow: 0 0 30px rgba(20,247,200,0.55);
+	transition: all 0.25s ease;
+	margin-bottom: 70px;
+}
+.offline-cta-btn:hover {
+	box-shadow: 0 0 45px rgba(46,250,215,0.95);
+	transform: translateY(-3px);
+}
+/* FLOW DIAGRAM */
+.offline-flow {
+	display: flex;
+	justify-content: center;
+	gap: 22px;
+	align-items: center;
+}
+.offline-node {
+	padding: 16px 32px;
+	border-radius: 12px;
+	border: 1px solid rgba(20,247,200,0.35);
+	background: rgba(255,255,255,0.03);
+	color: white;
+	font-size: 14px;
+	backdrop-filter: blur(10px);
+	box-shadow: 0 0 14px rgba(20,247,200,0.18);
+}
+/* ARROWS */
+.offline-arrow {
+	font-size: 22px;
+	color: rgba(20,247,200,0.6);
+}
+/* ===================== OFFLINE MODAL STYLE ===================== */
+.offline-modal {
+	width: 600px;
+	padding: 40px;
+	background: #04110f;
+	border-radius: 16px;
+	border: 1px solid rgba(0, 255, 200, 0.12);
+	color: #d9fff8;
+	box-shadow: 0 0 40px rgba(0,255,200,0.15);
+	position: relative;
+}
+.offline-modal-title {
+	font-size: 26px;
+	font-weight: 700;
+	color: #23f5c7;
+	margin-bottom: 10px;
+}
+.offline-modal-subtitle {
+	font-size: 16px;
+	color: #aaffee;
+	margin-bottom: 20px;
+}
+.offline-divider {
+	width: 100%;
+	height: 1px;
+	background: rgba(0,255,200,0.25);
+	margin: 20px 0;
+}
+.offline-section-text {
+	color: #c8fff4;
+	line-height: 1.6;
+	margin-bottom: 20px;
+}
+.offline-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 14px;
+	text-align: center;
+	margin: 25px 0;
+}
+.offline-grid span {
+	padding: 10px 0;
+	border-radius: 8px;
+	color: #23f5c7;
+	background: rgba(0,255,200,0.06);
+	border: 1px solid rgba(0,255,200,0.18);
+	font-size: 14px;
+	font-weight: 600;
+}
+.offline-section-caption {
+	color: #b0ffee;
+	font-size: 15px;
+	line-height: 1.6;
+	margin-top: 20px;
+}
+/* ===================== PAGE 7 – REVENUE ENGINE ===================== */
+.revenue-section {
+	padding: 140px 20px;
+	background: radial-gradient(circle at center, #06090f 0%, #030408 70%);
+	text-align: center;
+}
+.revenue-inner {
+	max-width: 900px;
+	margin: 0 auto;
+}
+.revenue-title {
+	font-size: 42px;
+	font-weight: 700;
+	font-family: "Montserrat";
+	color: #1F6FEB;
+	text-shadow: 0 0 20px rgba(31,110,235,0.45);
+	margin-bottom: 14px;
+}
+.revenue-subtext {
+	font-size: 17px;
+	color: #9ab6f8;
+	margin-bottom: 50px;
+}
+/* DIAGRAM */
+.revenue-diagram {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 26px;
+}
+.rev-node {
+	background: rgba(255,255,255,0.04);
+	padding: 18px 26px;
+	border-radius: 14px;
+	border: 1px solid rgba(31,110,235,0.35);
+	backdrop-filter: blur(8px);
+	font-size: 16px;
+	color: white;
+	max-width: 420px;
+	width: 100%;
+	box-shadow: 0 0 14px rgba(31,110,235,0.15);
+}
+.rev-node.core {
+	background: rgba(31,110,235,0.20);
+	border-color: rgba(31,110,235,0.55);
+	box-shadow: 0 0 20px rgba(31,110,235,0.30);
+	font-weight: 600;
+}
+.rev-small {
+	display: block;
+	font-size: 13px;
+	opacity: 0.7;
+	margin-top: 4px;
+}
+.rev-arrow {
+	font-size: 28px;
+	color: #3d8bfd;
+	opacity: 0.9;
+	margin: -10px 0;
+}
+.rev-loop-text {
+	font-size: 14px;
+	color: rgba(31,110,235,0.55);
+	margin-top: -10px;
+}
+.rev-loop-text.teal {
+	color: #23F6A2 !important;
+	font-weight: 500;
+	text-shadow: 0 0 12px rgba(35, 246, 162, 0.35);
+}
+.revenue-caption {
+	margin-top: 40px;
+	font-size: 15px;
+	color: #9ab6f8;
+	line-height: 1.6;
+}
+/* MOBILE */
+@media (max-width: 500px) {
+	.revenue-title {
+		font-size: 30px;
+	}
+	.rev-node {
+		font-size: 14px;
+	}
+}
+/* ===================== PAGE 8 – REVENUE ENGINE ===================== */
+.rev-hero-section {
+	padding: 150px 20px 170px;
+	background: radial-gradient(circle at center, #0a0f2d 0%, #03040a 70%);
+	text-align: center;
+	position: relative;
+}
+.rev-hero-inner {
+	max-width: 900px;
+	margin: 0 auto;
+}
+.rev-hero-title {
+	font-size: 46px;
+	font-weight: 700;
+	font-family: "Montserrat";
+	color: #3d8bfd;
+	text-shadow: 0 0 20px rgba(61,139,253,.45);
+	margin-bottom: 12px;
+}
+.rev-hero-subtitle {
+	font-size: 18px;
+	color: #9ab6f8;
+	opacity: 0.9;
+	margin-bottom: 50px;
+}
+/* Flow Diagram */
+.rev-flow {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 22px;
+	margin-bottom: 40px;
+}
+.rev-node {
+	padding: 14px 28px;
+	border-radius: 12px;
+	border: 1px solid rgba(61,139,253,.35);
+	color: #ffffff;
+	background: rgba(255,255,255,0.05);
+	backdrop-filter: blur(8px);
+	font-size: 14px;
+	box-shadow: 0 0 14px rgba(61,139,253,.18);
+	opacity: 0;
+	transform: translateY(12px);
+	animation: fadeUp 1s ease forwards;
+	animation-delay: var(--delay);
+}
+.rev-arrow {
+	font-size: 22px;
+	color: #3d8bfd;
+	opacity: 0.85;
+}
+/* Pulse animation for arrows */
+.pulse {
+	animation: pulseGlow 1.4s infinite alternate ease-in-out;
+}
+/* CTA */
+.rev-cta-btn {
+	display: inline-block;
+	padding: 16px 42px;
+	font-size: 14px;
+	font-weight: 600;
+	text-transform: uppercase;
+	border-radius: 10px;
+	background: linear-gradient(90deg, #1f6feb, #3d8bfd);
+	color: #ffffff;
+	cursor: pointer;
+	box-shadow: 0 0 32px rgba(61,139,253,0.55);
+	transition: all .25s ease;
+}
+.rev-cta-btn:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 0 45px rgba(61,139,253,1);
+}
+.rev-caption {
+	margin-top: 30px;
+	font-size: 15px;
+	color: #a7bdf8;
+	opacity: 0.8;
+}
+/* ===================== Animations ===================== */
+@keyframes fadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes pulseGlow {
+	from {
+		text-shadow: 0 0 6px rgba(61,139,253,.4);
+		opacity: 0.7;
+	}
+	to {
+		text-shadow: 0 0 14px rgba(61,139,253,1);
+		opacity: 1;
+	}
+}
+/* ============================================================ UNIVERSAL MOBILE FIXES ============================================================ */
+@media (max-width: 500px) {
+	/* ------------------------------ GLOBAL PADDING FIX ------------------------------ */
+	section, .page1-section, .page2-section {
+		padding-left: 16px !important;
+		padding-right: 16px !important;
+	}
+	/* ------------------------------ HERO HEADLINE ------------------------------ */
+	.hero-headline {
+		font-size: 26px !important;
+		line-height: 1.28;
+	}
+	.hero-body {
+		font-size: 15px !important;
+	}
+	/* ------------------------------ ACHIEVEMENTS ------------------------------ */
+	.achievement-grid {
+		grid-template-columns: 1fr !important;
+	}
+	.ach-item {
+		min-height: auto !important;
+		padding: 14px 16px !important;
+		font-size: 14px !important;
+	}
+	/* ============================================================ PAGE 1 & 2 GENERAL IMPROVEMENTS ============================================================ */
+	.page1-container, .page2-container {
+		grid-template-columns: 1fr !important;
+		gap: 28px !important;
+	}
+	.page1-title, .page2-title {
+		font-size: 22px !important;
+	}
+	.hub-diagram, .page2-diagram {
+		padding: 12px !important;
+	}
+	/* ============================================================ PAGE 3 – DIAGRAM FIX (MAJOR) → Turns absolute layout into stacked mobile layout ============================================================ */
+	.diagram-box {
+		min-height: auto !important;
+		padding: 28px 0 !important;
+	}
+	.diagram-layout {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		align-items: center;
+		position: static !important;
+	}
+	.pill {
+		position: static !important;
+		transform: none !important;
+		font-size: 13px !important;
+		width: 100%;
+		max-width: 260px;
+		text-align: center;
+	}
+	/* Hide arrows on small screens */
+	.diagram-arrows {
+		display: none !important;
+	}
+	.diagram-caption {
+		font-size: 13px !important;
+		padding: 0 10px;
+	}
+	/* ============================================================ PAGE 4 – SEA EXPANSION HUB FIX ============================================================ */
+	.hub-row {
+		flex-direction: column !important;
+		gap: 12px !important;
+		margin-bottom: 18px !important;
+	}
+	.hub-centre {
+		flex-direction: column !important;
+		gap: 10px !important;
+	}
+	.hub-core {
+		font-size: 14px !important;
+		padding: 10px 20px !important;
+	}
+	.market-pill {
+		width: 100% !important;
+		max-width: 260px;
+		margin: 0 auto;
+	}
+	.hub-spoke-line {
+		display: none !important;
+	}
+	/* ============================================================ PAGE 5 – DIGITAL GTM HERO ============================================================ */
+	.gtm-hero-title {
+		font-size: 30px !important;
+	}
+	.gtm-flow {
+		flex-direction: column !important;
+		gap: 14px !important;
+	}
+	.gtm-node {
+		width: 100%;
+		max-width: 260px;
+	}
+	/* MODAL FIX */
+	.modal-content {
+		width: 90% !important;
+		padding: 28px !important;
+	}
+	.gtm-grid-2col {
+		grid-template-columns: 1fr !important;
+	}
+	.gtm-unlock-grid {
+		grid-template-columns: 1fr 1fr !important;
+	}
+	/* ============================================================ PAGE 6 – OFFLINE GTM HERO ============================================================ */
+	.offline-hero-title {
+		font-size: 32px !important;
+	}
+	.offline-flow {
+		flex-direction: column !important;
+		gap: 14px !important;
+	}
+	.offline-node {
+		width: 100%;
+		max-width: 260px;
+	}
+	/* OFFLINE MODAL FIX */
+	.offline-modal {
+		width: 90% !important;
+		padding: 28px !important;
+	}
+	.offline-grid {
+		grid-template-columns: repeat(2, 1fr) !important;
+	}
+}
+/* ============================================================ TABLET FIXES (600px–900px) ============================================================ */
+@media (max-width: 900px) {
+	/* The grid-based wide pages collapse earlier */
+	.page1-container, .page2-container {
+		grid-template-columns: 1fr !important;
+	}
+	.hub-row {
+		flex-wrap: wrap;
+	}
+	.gtm-flow, .offline-flow {
+		flex-wrap: wrap;
+	}
+}
+/* ===================== PAGE 8 – REVENUE ENGINE (FIXED LAYOUT) ===================== */
+#page-8 {
+	padding: 150px 20px 170px;
+	background: radial-gradient(circle at center, #0a0f2d 0%, #03040a 70%);
+	text-align: center;
+}
+.rev-hero-inner {
+	max-width: 1100px;
+	margin: 0 auto;
+}
+.rev-hero-title {
+	font-size: 46px;
+	font-weight: 700;
+	font-family: "Montserrat";
+	color: #3d8bfd;
+	text-shadow: 0 0 22px rgba(61,139,253,0.45);
+	margin-bottom: 12px;
+}
+.rev-hero-subtitle {
+	font-size: 18px;
+	color: #9ab6f8;
+	opacity: 0.9;
+	margin-bottom: 55px;
+}
+/* HORIZONTAL FLOW */
+.rev-flow {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 22px;
+	flex-wrap: nowrap;
+	margin-bottom: 50px;
+}
+.rev-node {
+	padding: 14px 28px;
+	border-radius: 12px;
+	border: 1px solid rgba(61,139,253,0.35);
+	background: rgba(255,255,255,0.04);
+	color: white;
+	font-size: 15px;
+	font-weight: 500;
+	white-space: nowrap;
+	backdrop-filter: blur(7px);
+	box-shadow: 0 0 12px rgba(61,139,253,0.3);
+	opacity: 0;
+	transform: translateY(16px);
+	animation: fadeUp .9s ease forwards;
+	animation-delay: var(--delay);
+}
+.rev-arrow {
+	font-size: 28px;
+	color: #3d8bfd;
+	animation: pulseGlow 1.6s infinite ease-in-out;
+}
+/* CTA BUTTON */
+.rev-cta-btn {
+	display: inline-block;
+	padding: 16px 42px;
+	font-size: 14px;
+	font-weight: 600;
+	text-transform: uppercase;
+	border-radius: 10px;
+	background: linear-gradient(90deg, #1f6feb, #3d8bfd);
+	color: white;
+	cursor: pointer;
+	margin-top: 20px;
+	box-shadow: 0 0 32px rgba(61,139,253,.55);
+	transition: .25s ease;
+}
+.rev-cta-btn:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 0 45px rgba(61,139,253,1);
+}
+/* CAPTION */
+.rev-caption {
+	font-size: 15px;
+	color: #a7bdf8;
+	opacity: 0.85;
+	margin-top: 35px;
+}
+/* ANIMATIONS */
+@keyframes fadeUp {
+	0% {
+		opacity: 0;
+		transform: translateY(22px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes pulseGlow {
+	0% {
+		opacity: .6;
+		text-shadow: 0 0 4px rgba(61,139,253,.4);
+	}
+	100% {
+		opacity: 1;
+		text-shadow: 0 0 14px rgba(61,139,253,1);
+	}
+}
+/* RESPONSIVE FIX */
+@media (max-width: 900px) {
+	.rev-flow {
+		flex-wrap: wrap;
+	}
+	.rev-arrow {
+		display: none;
+	}
+}
+/* ======================== PAGE 9 ======================== */
+.page9-section {
+	padding: 120px 20px 140px;
+	background: radial-gradient(circle at center, #0A0F1E 0%, #04060A 80%);
+	text-align: center;
+}
+.page9-container {
+	max-width: 900px;
+	margin: 0 auto;
+}
+.page9-title {
+	font-size: 36px;
+	font-weight: 700;
+	font-family: "Montserrat";
+	color: #74c7ff;
+	margin-bottom: 18px;
+}
+.page9-subtext, .page9-subtext2 {
+	font-size: 16px;
+	color: #c9d7ffcc;
+	line-height: 1.6;
+	margin-bottom: 24px;
+}
+.page9-convergence {
+	margin: 26px auto;
+	padding: 18px 26px;
+	border-left: 3px solid #23f6a2;
+	font-size: 18px;
+	line-height: 1.7;
+	background: rgba(255,255,255,0.04);
+	border-radius: 10px;
+	color: #eafffa;
+}
+.page9-convergence span {
+	color: #23f6a2;
+	font-weight: 700;
+}
+.page9-pillars {
+	margin-top: 40px;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 18px;
+}
+@media (max-width: 700px) {
+	.page9-pillars {
+		grid-template-columns: 1fr;
+	}
+}
+/* PILLAR BUTTONS */
+.pillar-btn {
+	padding: 16px 24px;
+	background: linear-gradient(90deg, #1f6feb, #23f6a2);
+	border-radius: 12px;
+	border: none;
+	font-size: 14px;
+	font-weight: 600;
+	text-transform: uppercase;
+	color: #ffffff;
+	cursor: pointer;
+	box-shadow: 0 0 25px rgba(31,110,235,0.4);
+	animation: pulseGlow 2s ease-in-out infinite;
+	transition: all 0.25s ease;
+}
+.pillar-btn:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 0 40px rgba(35,246,162,0.9);
+}
+@keyframes pulseGlow {
+	0% {
+		box-shadow: 0 0 18px rgba(31,110,235,0.5);
+	}
+	50% {
+		box-shadow: 0 0 35px rgba(35,246,162,0.7);
+	}
+	100% {
+		box-shadow: 0 0 18px rgba(31,110,235,0.5);
+	}
+}
+/* ======================== PILLAR MODALS ======================== */
+.pillar-modal {
+	width: 600px;
+	max-width: 90%;
+	background: #05131a;
+	border-radius: 16px;
+	border: 1px solid rgba(20,247,200,0.25);
+	padding: 40px;
+	box-shadow: 0 0 45px rgba(20,247,200,0.25);
+}
+.pillar-modal-title {
+	font-size: 26px;
+	font-weight: 700;
+	color: #23f6a2;
+	margin-bottom: 10px;
+}
+.pillar-modal-body {
+	font-size: 15px;
+	color: #c7fff4;
+	margin-bottom: 24px;
+	line-height: 1.55;
+}
+.pillar-points {
+	padding-left: 18px;
+	color: #aaffee;
+}
+.pillar-points li {
+	margin-bottom: 10px;
+	font-size: 14px;
+}
+/* ========================= PAGE 10 – TEAM BLUEPRINT ========================= */
+.team-blueprint-section {
+	padding: 120px 20px;
+	background: radial-gradient(circle at top, #0c0f1e 0%, #05060c 85%);
+}
+.team-blueprint-card {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 50px 40px;
+	border-radius: 16px;
+	background: rgba(255,255,255,0.03);
+	border: 1px solid rgba(255,255,255,0.06);
+	position: relative;
+}
+/* Thin elegant lines */
+.team-blueprint-card::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 40px;
+	width: calc(100% - 80px);
+	height: 1px;
+	background: rgba(35,246,162,0.07);
+	/* 7% teal */
+}
+.team-blueprint-card::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 40px;
+	height: calc(100% - 80px);
+	width: 1px;
+	background: rgba(35,246,162,0.07);
+}
+/* Typography */
+.page-eyebrow {
+	font-size: 12px;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: rgba(35,246,162,0.45);
+}
+.page-highlight-line {
+	margin: 30px 0;
+	padding-left: 18px;
+	border-left: 3px solid rgba(35,246,162,0.20);
+	color: #dce3ff;
+	font-size: 16px;
+	line-height: 1.6;
+}
+/* Grid */
+.team-grid {
+	margin-top: 50px;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 22px;
+}
+/* Modal Buttons */
+.team-btn {
+	padding: 18px 22px;
+	border-radius: 12px;
+	background: rgba(255,255,255,0.04);
+	border: 1px solid rgba(255,255,255,0.1);
+	color: #e8edff;
+	font-size: 15px;
+	cursor: pointer;
+	position: relative;
+	text-align: center;
+	transition: all 0.25s ease;
+	box-shadow: 0 0 14px rgba(35,246,162,0.08);
+	/* subtle teal glow */
+}
+/* Pulse glow */
+.team-btn::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	box-shadow: 0 0 22px rgba(35,246,162,0.10);
+	animation: btnPulse 2.4s infinite ease-in-out;
+}
+@keyframes btnPulse {
+	0% {
+		opacity: 0.3;
+	}
+	50% {
+		opacity: 0.75;
+	}
+	100% {
+		opacity: 0.3;
+	}
+}
+.team-btn:hover {
+	background: rgba(35,246,162,0.08);
+	border-color: rgba(35,246,162,0.35);
+	box-shadow: 0 0 28px rgba(35,246,162,0.25);
+	transform: translateY(-2px);
+}
+/* Modals */
+.team-modal {
+	width: 600px;
+	padding: 40px;
+	background: #0c111a;
+	border-radius: 16px;
+	border: 1px solid rgba(35,246,162,0.12);
+	color: #dbfdf4;
+	max-height: 90vh;
+	overflow-y: auto;
+}
+body.modal-open {
+	overflow: hidden;
+}
+/* ====================== PAGE 10 ENERGY BOOST ====================== */
+.team-blueprint-card {
+	position: relative;
+	background: linear-gradient(135deg, rgba(0,255,180,0.02), rgba(0,180,255,0.02));
+	border-radius: 28px;
+	padding: 60px;
+	border: 1px solid rgba(0,255,180,0.08);
+	box-shadow: 0 0 50px rgba(0,255,180,0.05);
+	overflow: hidden;
+}
+/* Floating teal particles */
+.team-blueprint-card::before, .team-blueprint-card::after {
+	content: "";
+	position: absolute;
+	width: 180px;
+	height: 180px;
+	background: radial-gradient(circle, rgba(0,255,180,0.12), transparent 70%);
+	filter: blur(40px);
+	animation: teamGlow 9s infinite alternate ease-in-out;
+	pointer-events: none;
+}
+.team-blueprint-card::before {
+	top: -40px;
+	left: -60px;
+}
+.team-blueprint-card::after {
+	bottom: -40px;
+	right: -60px;
+}
+@keyframes teamGlow {
+	0% {
+		transform: translate(0,0) scale(1);
+	}
+	100% {
+		transform: translate(40px, -20px) scale(1.15);
+	}
+}
+/* Page 10 Teal Divider Line */
+.page-highlight-line {
+	margin: 30px 0;
+	padding-left: 18px;
+	border-left: 4px solid #00f1c8;
+	color: #e0fdf8;
+	font-size: 17px;
+	line-height: 1.6;
+}
+/* Excitement paragraph */
+.team-excitement {
+	color: #bffef2;
+	opacity: 0.8;
+	font-size: 15.5px;
+	margin-bottom: 40px;
+	font-style: italic;
+}
+/* Modal buttons — more energy */
+.team-btn {
+	background: rgba(0,255,180,0.06);
+	border: 1px solid rgba(0,255,180,0.18);
+	padding: 18px 26px;
+	color: white;
+	border-radius: 14px;
+	font-weight: 600;
+	backdrop-filter: blur(6px);
+	transition: 0.25s ease;
+	position: relative;
+}
+.team-btn:hover {
+	background: rgba(0,255,180,0.15);
+	border-color: rgba(0,255,180,0.4);
+	box-shadow: 0 0 22px rgba(0,255,180,0.4);
+	transform: translateY(-3px);
+}
+.team-btn::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 14px;
+	box-shadow: 0 0 15px rgba(0,255,180,0.25);
+	opacity: 0;
+	transition: opacity 0.4s;
+}
+.team-btn:hover::after {
+	opacity: 1;
+}
+/* Pulse Animation for Modal Buttons */
+.team-btn.pulse {
+	animation: pulseGlow 2.6s infinite;
+}
+@keyframes pulseGlow {
+	0%, 100% {
+		box-shadow: 0 0 8px rgba(0,255,180,0.18);
+	}
+	50% {
+		box-shadow: 0 0 22px rgba(0,255,180,0.35);
+	}
+}
+/* ====================== PAGE 10 MODAL DESIGN ====================== */
+.team-modal {
+	background: #0b1119;
+	border-radius: 20px;
+	padding: 40px;
+	width: 620px;
+	border: 1px solid rgba(0,255,180,0.12);
+	box-shadow: 0 0 40px rgba(0,255,180,0.08);
+}
+.team-modal-title {
+	font-size: 26px;
+	color: #c9fff2;
+	margin-bottom: 10px;
+}
+.team-modal-subtext {
+	font-size: 16px;
+	color: #9deee0;
+	margin-bottom: 20px;
+}
+.team-modal-list {
+	list-style: none;
+	padding: 0;
+	margin: 0 0 20px;
+}
+.team-modal-list li {
+	margin: 10px 0;
+	padding-left: 14px;
+	border-left: 3px solid #00f1c8;
+	color: #dffdf7;
+	font-size: 15px;
+}
+.team-modal-outcome {
+	margin-top: 25px;
+	color: #b6fff1;
+	font-size: 15px;
+	font-weight: 600;
+}
+/* ======================== PAGE 11 UI ======================== */
+.page-11-section {
+	position: relative;
+	padding: 120px 0;
+	background: #05070c;
+	overflow: hidden;
+}
+.page11-title {
+	font-size: 36px;
+	font-weight: 700;
+	margin-bottom: 20px;
+}
+.page11-subtext {
+	max-width: 680px;
+	font-size: 17px;
+	line-height: 1.7;
+	margin-bottom: 40px;
+}
+.teal-text {
+	color: rgba(0, 255, 180, 0.7);
+}
+/* -------- 30 / 60 / 90 Buttons -------- */
+.day-buttons-wrapper {
+	display: flex;
+	gap: 25px;
+	flex-wrap: wrap;
+	margin-top: 25px;
+}
+.day-btn {
+	padding: 16px 28px;
+	border-radius: 14px;
+	font-size: 15px;
+	font-weight: 600;
+	border: none;
+	cursor: pointer;
+	color: #fff;
+	transition: 0.25s ease;
+	animation: pulseGlow 3s infinite;
+}
+/* Button Color Codes */
+.day30 {
+	background: rgba(0, 245, 212, 0.1);
+	border: 1px solid rgba(0, 245, 212, 0.6);
+	box-shadow: 0 0 12px rgba(0, 245, 212, 0.25);
+}
+.day30:hover {
+	background: rgba(0, 245, 212, 0.2);
+}
+.day60 {
+	background: rgba(58, 134, 255, 0.1);
+	border: 1px solid rgba(58, 134, 255, 0.6);
+	box-shadow: 0 0 12px rgba(58, 134, 255, 0.25);
+}
+.day60:hover {
+	background: rgba(58, 134, 255, 0.2);
+}
+.day90 {
+	background: rgba(157, 78, 221, 0.1);
+	border: 1px solid rgba(157, 78, 221, 0.6);
+	box-shadow: 0 0 12px rgba(157, 78, 221, 0.25);
+}
+.day90:hover {
+	background: rgba(157, 78, 221, 0.2);
+}
+/* Pulse Glow Animation */
+@keyframes pulseGlow {
+	0% {
+		transform: scale(1);
+		opacity: 1;
+	}
+	50% {
+		transform: scale(1.03);
+		opacity: 0.85;
+	}
+	100% {
+		transform: scale(1);
+		opacity: 1;
+	}
+}
+/* ======================== MODALS ======================== */
+.modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(0,0,0,0.65);
+	backdrop-filter: blur(4px);
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 40px;
+	z-index: 9999;
+}
+.modal-overlay.active {
+	display: flex;
+	animation: fadeIn 0.3s ease-out;
+}
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+.modal-content {
+	width: 100%;
+	max-width: 640px;
+	padding: 40px;
+	border-radius: 16px;
+	position: relative;
+	line-height: 1.7;
+	animation: slideUp 0.35s ease-out;
+}
+@keyframes slideUp {
+	from {
+		transform: translateY(40px);
+		opacity: 0;
+	}
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+/* Modal Close Button */
+.close-modal {
+	position: absolute;
+	top: 22px;
+	right: 22px;
+	font-size: 24px;
+	cursor: pointer;
+	opacity: 0.75;
+}
+.close-modal:hover {
+	opacity: 1;
+}
+/* Modal Colors */
+.modal-30 {
+	background: rgba(0, 245, 212, 0.08);
+	border: 1px solid rgba(0, 245, 212, 0.5);
+	color: #dffdf9;
+}
+.modal-60 {
+	background: rgba(58, 134, 255, 0.08);
+	border: 1px solid rgba(58, 134, 255, 0.5);
+	color: #e5efff;
+}
+.modal-90 {
+	background: rgba(157, 78, 221, 0.08);
+	border: 1px solid rgba(157, 78, 221, 0.5);
+	color: #f3e9ff;
+}
+/* ======================== UPWARD LINES BACKGROUND ======================== */
+.upward-lines {
+	position: absolute;
+	inset: 0;
+	background-image: repeating-linear-gradient( to top, rgba(0, 255, 180, 0.04) 0px, rgba(0, 255, 180, 0.04) 1px, transparent 3px );
+	animation: driftUp 14s linear infinite;
+	pointer-events: none;
+	opacity: 0.25;
+}
+@keyframes driftUp {
+	from {
+		background-position-y: 0;
+	}
+	to {
+		background-position-y: -300px;
+	}
+}
+/* ======================== PAGE 11 – 30•60•90 HERO ======================== */
+.execution-hero-section {
+	position: relative;
+	padding: 140px 20px 170px;
+	background: radial-gradient(circle at top center, #071528 0%, #02040a 55%, #010207 100%);
+	overflow: hidden;
+}
+/* subtle vertical lines */
+.execution-hero-section::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image: linear-gradient( to right, rgba(35, 246, 162, 0.07) 1px, transparent 1px );
+	background-size: 140px 100%;
+	opacity: 0.15;
+	pointer-events: none;
+}
+/* soft glow at the bottom */
+.execution-hero-section::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	bottom: -80px;
+	width: 520px;
+	height: 220px;
+	transform: translateX(-50%);
+	background: radial-gradient(circle, rgba(35, 246, 162, 0.18), transparent 70%);
+	filter: blur(6px);
+	opacity: 0.7;
+	pointer-events: none;
+}
+.execution-hero-inner {
+	position: relative;
+	max-width: 1200px;
+	margin: 0 auto;
+	z-index: 1;
+}
+/* Eyebrow & heading */
+.execution-eyebrow {
+	font-size: 12px;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: rgba(35, 246, 162, 0.75);
+	margin-bottom: 10px;
+}
+.execution-title {
+	font-family: "Montserrat", sans-serif;
+	font-size: 40px;
+	font-weight: 700;
+	letter-spacing: -0.5px;
+	margin: 0 0 16px;
+}
+.execution-subtext {
+	font-size: 16px;
+	color: var(--text-soft);
+	max-width: 780px;
+	line-height: 1.7;
+}
+.execution-inline {
+	color: #ffffff;
+}
+.execution-inline span {
+	color: #23f6a2;
+	font-weight: 600;
+}
+/* Storming / Norming / Performing line */
+.execution-summary {
+	margin-top: 12px;
+	font-size: 15px;
+	color: var(--text-soft);
+}
+.execution-summary strong {
+	color: #ffffff;
+}
+/* ================= TIMELINE ARC ================= */
+.execution-arc-wrapper {
+	margin-top: 38px;
+	padding-top: 30px;
+	border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.execution-arc-label {
+	font-size: 13px;
+	text-transform: uppercase;
+	letter-spacing: 1.4px;
+	color: var(--text-muted);
+	margin-bottom: 12px;
+}
+.execution-arc {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	gap: 36px;
+	margin-top: 12px;
+}
+/* underlying arc */
+.execution-arc::before {
+	content: "";
+	position: absolute;
+	bottom: -10px;
+	left: 12%;
+	right: 12%;
+	height: 120px;
+	border-radius: 999px;
+	border: 1px solid rgba(35, 246, 162, 0.18);
+	border-top-color: transparent;
+	border-left-color: transparent;
+	border-right-color: transparent;
+	opacity: 0.65;
+}
+/* PHASE BUTTONS */
+.phase-pill {
+	position: relative;
+	min-width: 260px;
+	padding: 14px 22px 16px;
+	border-radius: 999px;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	background: rgba(6, 10, 25, 0.94);
+	color: #e7f4ff;
+	font-family: "Inter", sans-serif;
+	font-size: 14px;
+	text-align: left;
+	cursor: pointer;
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 0 20px rgba(31, 110, 235, 0.25);
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+	animation: phasePulse 2.2s ease-in-out infinite;
+}
+.phase-pill span {
+	font-size: 12px;
+	opacity: 0.82;
+}
+/* Color variants */
+.phase-30 {
+	border-color: rgba(35, 246, 162, 0.45);
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 0 24px rgba(35, 246, 162, 0.40);
+}
+.phase-60 {
+	border-color: rgba(63, 142, 255, 0.55);
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 0 24px rgba(63, 142, 255, 0.40);
+}
+.phase-90 {
+	border-color: rgba(171, 85, 255, 0.55);
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 0 24px rgba(171, 85, 255, 0.45);
+}
+/* on hover – stronger lift */
+.phase-pill:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 0 30px rgba(35, 246, 162, 0.6);
+}
+/* Pulse animation */
+@keyframes phasePulse {
+	0%, 100% {
+		transform: translateY(0);
+		opacity: 1;
+	}
+	50% {
+		transform: translateY(-3px);
+		opacity: 0.96;
+	}
+}
+/* ================= MODALS – 30 / 60 / 90 ================= */
+.execution-modal {
+	max-width: 760px;
+	padding: 34px 34px 30px;
+	border-radius: 18px;
+	border-width: 1px;
+	border-style: solid;
+	animation: modalFade 0.35s ease-out;
+}
+/* 30 days */
+.modal-30 {
+	background: rgba(0, 20, 10, 0.92);
+	border-color: rgba(35, 246, 162, 0.55);
+	box-shadow: 0 0 40px rgba(35, 246, 162, 0.25);
+	color: #dfffee;
+}
+/* 60 days */
+.modal-60 {
+	background: rgba(5, 15, 40, 0.92);
+	border-color: rgba(63, 142, 255, 0.55);
+	box-shadow: 0 0 40px rgba(63, 142, 255, 0.25);
+	color: #e6efff;
+}
+/* 90 days */
+.modal-90 {
+	background: rgba(20, 5, 35, 0.92);
+	border-color: rgba(171, 85, 255, 0.60);
+	box-shadow: 0 0 40px rgba(171, 85, 255, 0.30);
+	color: #f6e9ff;
+}
+.execution-modal-title {
+	font-family: "Montserrat", sans-serif;
+	font-size: 22px;
+	margin: 0 0 10px;
+}
+.execution-modal-subtitle {
+	font-size: 15px;
+	margin: 0 0 18px;
+	opacity: 0.9;
+}
+.execution-modal-list {
+	margin: 0;
+	padding-left: 18px;
+	font-size: 14px;
+	line-height: 1.6;
+}
+.execution-modal-list li {
+	margin-bottom: 6px;
+}
+.execution-modal-tagline {
+	margin-top: 18px;
+	font-size: 13px;
+	opacity: 0.9;
+}
+/* make close button visible on colored modals */
+.execution-modal .close-modal {
+	color: inherit;
+}
+/* ================= RESPONSIVE ================= */
+@media (max-width: 980px) {
+	.execution-title {
+		font-size: 32px;
+	}
+	.execution-arc {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.execution-arc::before {
+		display: none;
+	}
+	.phase-pill {
+		width: 100%;
+	}
+}
+@media (max-width: 640px) {
+	.execution-hero-section {
+		padding: 110px 18px 130px;
+	}
+}
+/* ======================== PAGE 12 – PLATFORM STAGE ======================== */
+.page12-section {
+	padding: 140px 0;
+	background: radial-gradient(circle at center, #0d1117 0%, #05070a 100%);
+	position: relative;
+	overflow: hidden;
+}
+/* Upward glowing lines */
+.page12-section::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: 120%;
+	height: 120%;
+	background: repeating-linear-gradient( 0deg, rgba(0, 255, 200, 0.04) 0px, rgba(0, 255, 200, 0.04) 1px, transparent 1px, transparent 12px );
+	transform: translateX(-50%);
+	opacity: 0.3;
+	pointer-events: none;
+}
+/* HERO */
+.page12-eyebrow {
+	text-transform: uppercase;
+	letter-spacing: 2px;
+	color: #00e6c3;
+	font-size: 14px;
+	margin-bottom: 12px;
+}
+.page12-title {
+	font-size: 42px;
+	font-weight: 700;
+	color: #fff;
+	margin-bottom: 14px;
+}
+.page12-subtext {
+	font-size: 20px;
+	color: #c8d1d8;
+	line-height: 1.6;
+}
+.teal {
+	color: #00e6c3;
+}
+/* GRID */
+.page12-transform-grid {
+	margin-top: 60px;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 30px;
+}
+/* CARDS */
+.page12-card {
+	background: rgba(0, 20, 15, 0.72);
+	border: 1px solid rgba(0, 255, 200, 0.12);
+	padding: 32px;
+	border-radius: 18px;
+	box-shadow: 0 0 25px rgba(0, 255, 200, 0.07);
+	backdrop-filter: blur(14px);
+	animation: fadeUp 1s ease forwards;
+	opacity: 0;
+}
+.page12-card-title {
+	font-size: 20px;
+	font-weight: 700;
+	margin-bottom: 12px;
+}
+.purple {
+	color: #a970ff;
+}
+.gold {
+	color: #f3c97b;
+}
+.page12-card-text {
+	font-size: 15px;
+	line-height: 1.6;
+	color: #d7e3e1;
+	margin-bottom: 16px;
+}
+.page12-list {
+	color: #b7c4c1;
+	margin-left: 18px;
+	line-height: 1.7;
+}
+/* CTA */
+.page12-cta-container {
+	text-align: center;
+	margin-top: 60px;
+}
+.page12-cta-btn {
+	font-size: 18px;
+	padding: 16px 42px;
+	background: linear-gradient(90deg, #00e6c3, #00a8f3);
+	color: #000;
+	border-radius: 50px;
+	font-weight: 600;
+	display: inline-block;
+	box-shadow: 0 0 16px rgba(0, 255, 200, 0.4);
+	text-decoration: none;
+	transition: 0.3s;
+}
+.page12-cta-btn:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 0 24px rgba(0, 255, 200, 0.6);
+}
+/* Animations */
+@keyframes fadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+.slide-up {
+	animation-delay: var(--delay, 0s);
+}
+/* Pulse */
+.pulse {
+	animation: pulseGlow 2.5s infinite ease-in-out;
+}
+@keyframes pulseGlow {
+	0% {
+		box-shadow: 0 0 12px rgba(0,255,200,0.4);
+	}
+	50% {
+		box-shadow: 0 0 24px rgba(0,255,200,0.7);
+	}
+	100% {
+		box-shadow: 0 0 12px rgba(0,255,200,0.4);
+	}
+}
+
+/* ========================= PAGE 13 – DE-RISKING THE PLAN ========================= */
+
+.page13-section {
+  padding: 120px 20px 140px;
+  background: radial-gradient(circle at top, #050814 0%, #020309 80%);
+  position: relative;
+  overflow: hidden;
+}
+
+.page13-inner {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* Header */
+.page13-eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(35, 246, 162, 0.75);
+  margin-bottom: 10px;
+}
+
+.page13-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 12px;
+}
+
+.page13-title span {
+  color: #23f6a2;
+}
+
+.page13-subtitle {
+  max-width: 720px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+/* Layout */
+.page13-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+  gap: 28px;
+}
+
+/* Cards */
+.page13-card {
+  padding: 26px 26px 28px;
+  border-radius: 18px;
+  background: rgba(8, 13, 26, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.45),
+    0 18px 55px rgba(0, 0, 0, 0.8);
+}
+
+.page13-card-accent {
+  background: radial-gradient(circle at top left, rgba(35, 246, 162, 0.18), rgba(5, 12, 24, 0.96));
+  border-color: rgba(35, 246, 162, 0.4);
+}
+
+.page13-card-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: #e9f4ff;
+}
+
+.page13-card-intro {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+  margin: 0 0 16px;
+}
+
+/* Lists */
+.page13-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.page13-list li {
+  margin-bottom: 8px;
+}
+
+/* Tools blocks on right card */
+.page13-tool {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.page13-tool:first-of-type {
+  margin-top: 4px;
+  border-top: none;
+  padding-top: 0;
+}
+
+.page13-tool h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: #e8fff7;
+}
+
+.page13-tool p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #c4d7ff;
+  margin: 0 0 8px;
+}
+
+.page13-bullets {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #a9c0ff;
+}
+
+.page13-bullets li {
+  margin-bottom: 4px;
+}
+
+.page13-note {
+  font-size: 13px;
+  color: #9cefd8;
+  font-style: italic;
+}
+
+/* Outro line */
+.page13-outro {
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #d2fff2;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .page13-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page13-section {
+    padding: 90px 18px 110px;
+  }
+
+  .page13-title {
+    font-size: 26px;
+  }
+}
+/* ===================== PAGE 13 – EXECUTION & RISK SAFETY NET ===================== */
+
+.page13-section {
+  padding: 120px 20px 140px;
+  background: radial-gradient(circle at top, #050814 0%, #020309 80%);
+}
+
+.page13-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Hero */
+.page13-eyebrow {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(35, 246, 162, 0.8);
+  margin-bottom: 6px;
+}
+
+.page13-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 12px;
+}
+
+.page13-title span {
+  color: #23F6A2;
+}
+
+.page13-intro {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 15px;
+  color: var(--text-soft);
+  max-width: 760px;
+  line-height: 1.7;
+}
+
+.page13-inline-strong {
+  color: #23F6A2;
+  font-weight: 600;
+}
+
+/* Layout */
+.page13-grid {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: flex-start;
+}
+
+/* Base card */
+.page13-card {
+  position: relative;
+  padding: 26px 28px 28px;
+  border-radius: 20px;
+  background: rgba(7, 10, 20, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.7),
+    0 28px 80px rgba(0, 0, 0, 0.9);
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--text-soft);
+}
+
+/* Teal primary card */
+.page13-card-primary {
+  background: radial-gradient(circle at top left, rgba(35, 246, 162, 0.12), rgba(7, 10, 20, 0.98));
+  border-color: rgba(35, 246, 162, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.7),
+    0 0 32px rgba(35, 246, 162, 0.35);
+}
+
+/* Purple secondary card */
+.page13-card-secondary {
+  background: radial-gradient(circle at top right, rgba(169, 112, 255, 0.16), rgba(7, 10, 22, 0.98));
+  border-color: rgba(169, 112, 255, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.7),
+    0 0 32px rgba(169, 112, 255, 0.35);
+}
+
+/* Card content */
+.page13-card-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.page13-card-tag {
+  font-size: 12px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: rgba(156, 181, 221, 0.9);
+  margin-bottom: 14px;
+}
+
+.page13-card-tag-secondary {
+  color: rgba(221, 197, 255, 0.9);
+}
+
+.page13-card-text {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.page13-subheading {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e7e8ff;
+  margin: 16px 0 6px;
+}
+
+/* Lists */
+.page13-list {
+  margin: 0 0 10px 18px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.page13-list li {
+  margin-bottom: 6px;
+}
+
+.page13-footnote,
+.page13-mini-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .page13-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .page13-section {
+    padding: 90px 18px 110px;
+  }
+
+  .page13-title {
+    font-size: 26px;
+  }
+
+  .page13-card {
+    padding: 22px 20px 24px;
+  }
+}
+/* ========================= PAGE 14 – COMMITMENT & ALIGNMENT ========================= */
+
+.page14-section {
+  padding: 160px 20px 180px;
+  background: radial-gradient(circle at center, #070b14 0%, #020309 75%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle upward lines */
+.page14-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0,255,200,0.05) 0px,
+    rgba(0,255,200,0.05) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+  opacity: 0.20;
+  pointer-events: none;
+}
+
+/* inner container */
+.page14-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+
+/* eyebrow */
+.page14-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 13px;
+  color: #23f6a2;
+  margin-bottom: 8px;
+}
+
+/* title */
+.page14-title {
+  font-size: 42px;
+  font-weight: 700;
+  font-family: "Montserrat", sans-serif;
+  margin-bottom: 14px;
+  color: #ffffff;
+}
+
+/* subtitle */
+.page14-subtext {
+  font-size: 18px;
+  color: #c8d2e0;
+  line-height: 1.7;
+  max-width: 760px;
+  margin: 0 auto 50px;
+}
+
+/* premium card */
+.page14-card {
+  padding: 60px 50px;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 0 40px rgba(0,255,200,0.08),
+    inset 0 0 40px rgba(0,255,200,0.04);
+}
+
+/* blocks inside card */
+.page14-block {
+  padding-left: 22px;
+  margin-bottom: 42px;
+  border-left: 3px solid #23f6a2;
+  text-align: left;
+}
+
+.page14-block-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.page14-block-copy {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #cfd6e3;
+  margin: 0;
+}
+
+.page14-list {
+  margin: 0;
+  padding-left: 18px;
+  color: #d5e5f0;
+  line-height: 1.65;
+}
+
+.page14-list li {
+  margin-bottom: 8px;
+}
+
+/* CTA */
+.page14-cta-wrap {
+  margin-top: 60px;
+}
+
+.page14-cta-btn {
+  display: inline-block;
+  padding: 16px 42px;
+  background: linear-gradient(90deg, #00e6c3, #00a8f3);
+  color: #000;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  box-shadow: 0 0 20px rgba(0,255,200,0.4);
+  transition: .25s ease;
+}
+
+.page14-cta-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 30px rgba(0,255,200,0.6);
+}
+
+/* ========================= AJ PREMIUM FOOTER ========================= */
+
+.aj-footer {
+  background: #05070a;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 40px 20px;
+  text-align: center;
+  position: relative;
+}
+
+.aj-footer-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.aj-footer-line {
+  font-family: "Montserrat", sans-serif;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 14px;
+}
+
+.aj-footer-line strong {
+  color: #23f6a2;
+}
+
+.aj-footer-links {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+}
+
+.aj-footer-links a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.aj-footer-links a:hover {
+  color: #23f6a2;
+}
+
+.aj-footer .dot {
+  margin: 0 8px;
+  opacity: 0.4;
+}
+
+@media (max-width: 600px) {
+  .aj-footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .aj-footer .dot {
+    display: none;
+  }
+}
